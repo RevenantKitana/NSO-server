@@ -7,7 +7,6 @@ package com.nsoz2.store;
 // shop 16
 import com.nsoz2.item.ItemManager;
 import com.nsoz2.item.ItemTemplate;
-import com.nsoz2.model.stat.OptionStandardizer;
 import com.nsoz2.option.ItemOption;
 import lombok.Builder;
 import lombok.Getter;
@@ -44,12 +43,12 @@ public class ItemStore_upgrade {
         this.gold = gold;
         this.isLock = isLock;
         this.expire = expire;
-        this.options = OptionStandardizer.mergeAndStandardize(options);
+        this.options = options;
         this.upgrade = upgrade;
         this.template = ItemManager.getInstance().getItemTemplate(itemID);
     }
 
     public void setOptions(List<ItemOption> options) {
-        this.options = OptionStandardizer.mergeAndStandardize(options);
+        this.options = options;
     }
 }

@@ -6,7 +6,6 @@
 package com.nsoz2.convert;
 
 import com.nsoz2.item.*;
-import com.nsoz2.model.stat.OptionStandardizer;
 import com.nsoz2.option.ItemOption;
 import com.nsoz2.skill.Skill;
 import com.nsoz2.store.ItemStore;
@@ -217,7 +216,6 @@ public class Converter {
                 int param = ItemStatCalculator.calculate(minOption.param, maxOption.param, tier);
                 newItem.options.add(new ItemOption(templateId, param));
             }
-            newItem.options = OptionStandardizer.mergeAndStandardize(newItem.options);
         }
         return newItem;
     }
@@ -256,7 +254,6 @@ public class Converter {
                 int param = maxOption.param;
                 newItem.options.add(new ItemOption(templateId, param));
             }
-            newItem.options = OptionStandardizer.mergeAndStandardize(newItem.options);
             newItem.next(itemStore.getUpgrade());
         }
         return newItem;

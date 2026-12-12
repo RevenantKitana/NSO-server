@@ -23,22 +23,13 @@ public class OptionMapper {
             return null;
         }
 
-        int targetId = OptionStandardizer.getCanonicalId(optionId);
-
-        switch (targetId) {
+        switch (optionId) {
             // Tấn công duy nhất cố định (Canonical Opt 0)
             case 0:
-            case 1:
-                return new StatModifier(StatType.ATTACK, ModType.FLAT, param);
-
-            // Tấn công cơ bản của vũ khí ẩn +12
-            case 38:
                 return new StatModifier(StatType.ATTACK, ModType.FLAT, param);
 
             // Vật công duy nhất (% Scaling - Canonical Opt 8)
             case 8:
-            case 9:
-            case 94:
                 return new StatModifier(StatType.ATTACK, ModType.PERCENT, param);
 
             // Sát thương theo hệ

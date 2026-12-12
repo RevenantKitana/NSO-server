@@ -23,22 +23,44 @@ public class OptionMigrationTool {
     public static final Map<Long, Long> REPLACEMENT_MAP = new HashMap<>();
 
     static {
+        // Tấn công duy nhất cố định -> 0
+        REPLACEMENT_MAP.put(1L, 0L);
+        REPLACEMENT_MAP.put(21L, 0L);
+        REPLACEMENT_MAP.put(22L, 0L);
+        REPLACEMENT_MAP.put(23L, 0L);
+        REPLACEMENT_MAP.put(24L, 0L);
+        REPLACEMENT_MAP.put(25L, 0L);
+        REPLACEMENT_MAP.put(26L, 0L);
+        REPLACEMENT_MAP.put(38L, 0L);
+        REPLACEMENT_MAP.put(73L, 0L);
+        REPLACEMENT_MAP.put(76L, 0L);
+        REPLACEMENT_MAP.put(87L, 0L);
+
+        // Vật công duy nhất % -> 8
+        REPLACEMENT_MAP.put(9L, 8L);
+        REPLACEMENT_MAP.put(94L, 8L);
+
         // Né đòn -> 5
         REPLACEMENT_MAP.put(17L, 5L);
+        REPLACEMENT_MAP.put(62L, 5L);
         REPLACEMENT_MAP.put(68L, 5L);
         REPLACEMENT_MAP.put(78L, 5L);
         REPLACEMENT_MAP.put(84L, 5L);
         REPLACEMENT_MAP.put(115L, 5L);
 
-        // HP tối đa -> 6
+        // HP tối đa -> 6, % HP -> 31
+        REPLACEMENT_MAP.put(32L, 6L);
         REPLACEMENT_MAP.put(77L, 6L);
         REPLACEMENT_MAP.put(82L, 6L);
         REPLACEMENT_MAP.put(125L, 6L);
+        REPLACEMENT_MAP.put(61L, 31L);
 
-        // MP tối đa -> 7
+        // MP tối đa -> 7, % MP -> 28
         REPLACEMENT_MAP.put(19L, 7L);
+        REPLACEMENT_MAP.put(29L, 7L);
         REPLACEMENT_MAP.put(83L, 7L);
         REPLACEMENT_MAP.put(117L, 7L);
+        REPLACEMENT_MAP.put(60L, 28L);
 
         // Chính xác -> 10
         REPLACEMENT_MAP.put(18L, 10L);
@@ -46,31 +68,41 @@ public class OptionMigrationTool {
         REPLACEMENT_MAP.put(86L, 10L);
         REPLACEMENT_MAP.put(116L, 10L);
 
-        // Chí mạng -> 14
+        // Chí mạng -> 14, % Tăng STCM -> 39
+        REPLACEMENT_MAP.put(37L, 14L);
         REPLACEMENT_MAP.put(69L, 14L);
         REPLACEMENT_MAP.put(92L, 14L);
         REPLACEMENT_MAP.put(114L, 14L);
+        REPLACEMENT_MAP.put(67L, 39L);
 
         // Phản đòn cận chiến -> 15
         REPLACEMENT_MAP.put(91L, 15L);
         REPLACEMENT_MAP.put(126L, 15L);
 
+        // Tốc độ di chuyển -> 16
+        REPLACEMENT_MAP.put(93L, 16L);
+
         // Kháng tất cả -> 20
+        REPLACEMENT_MAP.put(36L, 20L);
         REPLACEMENT_MAP.put(81L, 20L);
+        REPLACEMENT_MAP.put(98L, 20L);
         REPLACEMENT_MAP.put(118L, 20L);
 
         // Kháng hỏa -> 2
         REPLACEMENT_MAP.put(11L, 2L);
+        REPLACEMENT_MAP.put(33L, 2L);
         REPLACEMENT_MAP.put(70L, 2L);
         REPLACEMENT_MAP.put(96L, 2L);
 
         // Kháng băng -> 3
         REPLACEMENT_MAP.put(12L, 3L);
+        REPLACEMENT_MAP.put(34L, 3L);
         REPLACEMENT_MAP.put(71L, 3L);
         REPLACEMENT_MAP.put(95L, 3L);
 
         // Kháng phong -> 4
         REPLACEMENT_MAP.put(13L, 4L);
+        REPLACEMENT_MAP.put(35L, 4L);
         REPLACEMENT_MAP.put(72L, 4L);
         REPLACEMENT_MAP.put(97L, 4L);
 
@@ -80,6 +112,8 @@ public class OptionMigrationTool {
         REPLACEMENT_MAP.put(124L, 47L);
 
         // Kháng STCM -> 121
+        REPLACEMENT_MAP.put(46L, 121L);
+        REPLACEMENT_MAP.put(63L, 121L);
         REPLACEMENT_MAP.put(79L, 121L);
     }
 
@@ -118,18 +152,32 @@ public class OptionMigrationTool {
                     Object optsObj = itemObj.get("options");
                     if (optsObj instanceof JSONArray) {
                         JSONArray optArray = (JSONArray) optsObj;
+                        Map<Long, Long> merged = new LinkedHashMap<>();
+                        boolean changed = false;
                         for (Object optElem : optArray) {
                             if (optElem instanceof JSONArray) {
                                 JSONArray singleOpt = (JSONArray) optElem;
-                                if (singleOpt.size() >= 2 && singleOpt.get(0) instanceof Number) {
+                                if (singleOpt.size() >= 2 && singleOpt.get(0) instanceof Number && singleOpt.get(1) instanceof Number) {
                                     long optId = ((Number) singleOpt.get(0)).longValue();
-                                    if (REPLACEMENT_MAP.containsKey(optId)) {
-                                        long newId = REPLACEMENT_MAP.get(optId);
-                                        singleOpt.set(0, newId);
+                                    long param = ((Number) singleOpt.get(1)).longValue();
+                                    long canonicalId = REPLACEMENT_MAP.getOrDefault(optId, optId);
+                                    if (canonicalId != optId || merged.containsKey(canonicalId)) {
+                                        changed = true;
                                         count++;
                                     }
+                                    merged.merge(canonicalId, param, Long::sum);
                                 }
                             }
+                        }
+                        if (changed) {
+                            JSONArray newOptArray = new JSONArray();
+                            for (Map.Entry<Long, Long> entry : merged.entrySet()) {
+                                JSONArray pair = new JSONArray();
+                                pair.add(entry.getKey());
+                                pair.add(entry.getValue());
+                                newOptArray.add(pair);
+                            }
+                            itemObj.put("options", newOptArray);
                         }
                     }
                 }

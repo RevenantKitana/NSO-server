@@ -5,12 +5,12 @@
 ## CV
 
 ### NSO Game Server — Hệ sinh thái Vận hành & Hạ tầng Máy chủ Game Cloud
-*(Dự án cá nhân / Phi lợi nhuận | Tech stack: Java 17, Netty, MariaDB, Next.js, Node.js, Linux/systemd, PowerShell/Bash)*
+*(Dự án cá nhân / Phi lợi nhuận | Tech stack: Java 17, Netty, HikariCP, MariaDB, Next.js, Node.js, Linux/systemd & Alpine OpenRC, PowerShell/Bash)*
 
 Bắt đầu từ mã nguồn máy chủ cộng đồng của tựa game MMORPG tuổi thơ (Ninja School Online) vốn chỉ chạy thử nghiệm cục bộ, dự án tiến hành tái cấu trúc toàn diện và xây dựng hạ tầng Cloud Linux để vận hành một máy chủ game phi lợi nhuận cho cộng đồng bạn bè: từ lõi socket thời gian thực, cổng web đăng ký bảo mật đến quy trình tự động hóa vận hành 1-click.
-- **Lõi máy chủ & Mạng thời gian thực (Java Backend / Netty):** Hiện đại hóa mã nguồn Java cũ sang chuẩn Maven/Java 17; tối ưu hóa tầng mạng TCP socket hướng sự kiện (Netty) xử lý kết nối đồng thời, cấu hình connection pool (HikariCP) truy vấn MariaDB hiệu năng cao và xử lý an toàn luồng (concurrency) cho hệ thống phần thưởng / bảo trì định kỳ.
-- **Cổng Web & Bảo mật cách ly Database (Next.js / API Bridge):** Phát triển web portal cho người chơi đăng ký và theo dõi trạng thái máy chủ; thiết kế dịch vụ trung gian (API Bridge) cho phép web giao tiếp với cơ sở dữ liệu nội bộ mà vẫn đóng kín 100% cổng cơ sở dữ liệu (Port 3306) với Internet, kết hợp kiểm soát đăng ký bằng mã OTP giới hạn thời gian (90 phút/1 lần dùng).
-- **Tự động hóa hạ tầng & Triển khai 1-Click (Cloud DevOps):** Xây dựng bộ công cụ điều khiển tập trung từ máy cá nhân (PowerShell/Bash) tự động hóa toàn bộ vòng đời máy chủ: khởi tạo máy chủ Linux từ đầu (Java 17, MariaDB, 4GB Swap, Firewall), biên dịch và cập nhật bản build mới 1-click lên Cloud VM, giám sát tài nguyên trực tiếp và sao lưu/xoay vòng dữ liệu tự động mỗi 12 giờ.
+- **Lõi máy chủ & Mạng thời gian thực (Java 17 / Netty / HikariCP):** Hiện đại hóa mã nguồn Java cũ sang chuẩn Maven/Java 17; tối ưu hóa tầng mạng TCP socket hướng sự kiện (Netty) xử lý kết nối đồng thời, cấu hình connection pool (HikariCP) truy vấn MariaDB hiệu năng cao và xây dựng nhánh tiến hóa V2 (`com.nsoz2`) theo mô hình Strangler Fig (tách 5 Packet Controller Routers, phân rã `Char.java` thành các Component/Handler, tích hợp Combat Engine 3 tầng, Single-Roll Resolver, 5-Tier Equipment Quantization và Event-Driven Quest Observer).
+- **Cổng Web & Bảo mật cách ly Database (Next.js / Embedded HttpBridge):** Phát triển web portal cho người chơi đăng ký và theo dõi trạng thái máy chủ; tích hợp dịch vụ trung gian `HttpBridge` gọn nhẹ ngay bên trong lõi Java (thay thế tiến trình Node.js rời để tiết kiệm ~48MB RAM) giúp web giao tiếp với cơ sở dữ liệu nội bộ qua token xác thực mà vẫn đóng kín 100% cổng cơ sở dữ liệu với Internet, kết hợp kiểm soát đăng ký bằng mã OTP giới hạn thời gian (90 phút/1 lần dùng).
+- **Tự động hóa hạ tầng & Triển khai 1-Click (Cloud DevOps):** Xây dựng bộ công cụ điều khiển tập trung từ máy cá nhân (`manage.bat` cho Ubuntu/Debian `systemd` và `manage-alpine.bat` cho Alpine Linux `OpenRC + jemalloc`) tự động hóa toàn bộ vòng đời máy chủ: khởi tạo máy chủ Linux từ đầu (Java 17, MariaDB, Swap, Firewall), biên dịch và cập nhật bản build mới 1-click lên Cloud VM, giám sát tài nguyên trực tiếp và sao lưu/xoay vòng dữ liệu tự động mỗi 12 giờ.
 - **Công cụ Quản trị & Tiện ích Client (Admin Tools & Patcher):** Xây dựng giao diện Web Admin quản lý danh mục vật phẩm/Giftcode trực quan và phát triển công cụ tự động nạp thông số IP/Port vào gói cài đặt game client để phân phối bản chơi linh hoạt.
 
 ---
@@ -62,9 +62,9 @@ graph LR
     end
 
     subgraph Máy Chủ Đám Mây Linux
-        UFW[Tường lửa hệ thống\nUFW Firewall]
-        BRIDGE[Tiến trình API Bridge\nNode.js Service]
+        UFW[Tường lửa hệ thống\nFirewall]
         GAME_SRV[Lõi Máy Chủ Game\nJava 17 / Netty Engine]
+        BRIDGE[Embedded HttpBridge\nTích hợp nội bộ Port 8000/8081]
         MARIADB[(Cơ sở dữ liệu MariaDB\nChỉ lắng nghe nội bộ)]
         CRON[Tác vụ Sao lưu tự động\nĐịnh kỳ 12h / Xoay vòng 7 bản]
     end
@@ -75,6 +75,7 @@ graph LR
     CLIENT_PATCH -->|Nạp thông số IP/Port| GAME_CLIENT
     GAME_CLIENT -->|Kết nối TCP Game| UFW --> GAME_SRV
     WEB_PORTAL -->|Yêu cầu xác thực Token| BRIDGE
+    GAME_SRV --- BRIDGE
     BRIDGE -->|Truy vấn nội bộ| MARIADB
     GAME_SRV -->|Connection Pool| MARIADB
     CRON -->|Kết xuất định kỳ| MARIADB
@@ -83,12 +84,12 @@ graph LR
 Hệ thống được tổ chức thành 4 phân hệ chính:
 
 ### 1. Bảng điều khiển quản trị tập trung (Management Hub)
-- Trung tâm điều khiển toàn bộ thao tác vận hành từ máy cá nhân thông qua giao diện dòng lệnh menu trực quan.
+- Trung tâm điều khiển toàn bộ thao tác vận hành từ máy cá nhân thông qua giao diện dòng lệnh menu trực quan (`manage.bat` cho Ubuntu/Debian `systemd` và `manage-alpine.bat` cho Alpine Linux `OpenRC + jemalloc`).
 - Điều phối toàn bộ quy trình: kiểm tra môi trường lập trình, tự động cài đặt máy chủ đám mây mới từ xa, biên dịch và triển khai 1-click, mở cổng kết nối SSH, theo dõi hiệu năng phần cứng (CPU, RAM, Disk, Uptime) và đồng bộ bản sao lưu về máy cá nhân.
 
-### 2. Cổng Web người chơi & Tiến trình API Bridge
-- **Cổng thông tin người chơi:** Ứng dụng web xây dựng trên nền tảng Next.js, cung cấp giao diện đăng ký tài khoản, theo dõi tình trạng hoạt động của máy chủ (Online/Bảo trì, số lượng người chơi trực tuyến) và tra cứu danh sách quà tặng.
-- **Tiến trình API Bridge bảo mật:** Một dịch vụ nền chạy độc lập trên máy chủ Linux, đóng vai trò là "cầu nối" duy nhất tiếp nhận các yêu cầu từ trang web và truy vấn dữ liệu vào cơ sở dữ liệu nội bộ.
+### 2. Cổng Web người chơi & Embedded HttpBridge
+- **Cổng thông tin người chơi:** Ứng dụng web xây dựng trên nền tảng Next.js (`web/`), cung cấp giao diện đăng ký tài khoản, theo dõi tình trạng hoạt động của máy chủ (Online/Bảo trì, số lượng người chơi trực tuyến), tải client và tra cứu danh sách quà tặng.
+- **Embedded HttpBridge bảo mật:** Một HTTP server nhẹ (`com.nsoz.server.HttpBridge`) tích hợp trực tiếp trong tiến trình Java (thay thế dịch vụ Node.js rời để tiết kiệm ~48MB RAM), đóng vai trò "cầu nối" duy nhất tiếp nhận các yêu cầu từ trang web qua `x-bridge-token` và truy vấn dữ liệu vào cơ sở dữ liệu nội bộ.
 
 ### 3. Công cụ quản trị nghiệp vụ (Admin Web Portal)
 - Giao diện web cục bộ dành riêng cho quản trị viên để tạo, quản lý và phân phối Giftcode.
@@ -149,8 +150,9 @@ Trong quá trình đưa mã nguồn lên hạ tầng đám mây, phần lõi má
 ## Hiện trạng & Định hướng phát triển
 
 ### Hiện trạng:
-- Toàn bộ hạ tầng máy chủ đám mây, tiến trình bảo mật và cổng thông tin người chơi đang hoạt động ổn định với quy trình quản lý 1-click từ máy cá nhân.
-- Hệ thống dữ liệu, bảng chỉ số chiến đấu và kỹ năng các môn phái đã được chuẩn hóa và tài liệu hóa chi tiết.
+- Toàn bộ hạ tầng máy chủ đám mây (cả Ubuntu/Debian và Alpine Linux tối giản), `HttpBridge` tích hợp và cổng thông tin người chơi đang hoạt động ổn định với quy trình quản lý 1-click từ máy cá nhân.
+- Nhánh tiến hóa Server V2 (`com.nsoz2`) đã hoàn thành các cột mốc nền tảng: tách 5 Packet Controllers, phân rã `Char.java` thành các Component/Handler, triển khai Combat Engine 3 tầng, Single-Roll Resolver, 5-Tier Equipment Quantization, Compact Tuple Serialization, Event-Driven Quest Observer (`EventBus`), Zone Hibernation và Transaction Lock 2 chiều.
+- Hệ thống dữ liệu, bảng chỉ số chiến đấu và kỹ năng các môn phái đã được chuẩn hóa và tài liệu hóa chi tiết trong `docs/rework/`.
 
 ### Định hướng tiếp theo:
 - Can thiệp sâu hơn vào các lớp logic gameplay (cân bằng lại sức mạnh kỹ năng môn phái, tinh chỉnh tỷ lệ rơi vật phẩm và thiết kế sự kiện mới).

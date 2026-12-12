@@ -8,7 +8,6 @@ import com.nsoz2.util.NinjaUtils;
 import com.nsoz2.store.StoreManager;
 import com.nsoz2.store.ItemStore;
 import java.util.List;
-import com.nsoz2.model.stat.OptionStandardizer;
 import lombok.Getter;
 import lombok.Setter;
 import org.json.simple.JSONArray;
@@ -190,7 +189,7 @@ public class Item {
         return list;
     }
 
-    // chỉ số item
+    // chá»‰ sá»‘ item
     public void initOption() {
         this.options.clear();
         if (this.template.isTypeWeapon()) {
@@ -204,17 +203,17 @@ public class Item {
                 this.options.add(new ItemOption(14, 100));
                 this.options.add(new ItemOption(10, 200));
             }
-        } else if (this.template.type == ItemTemplate.TYPE_MON4) {// Thú cưỡi
-            this.options.add(new ItemOption(65, 0));// kinh nghiệm
-            this.options.add(new ItemOption(66, 1000));// thể lực
-        } else if (this.template.isTypeBijuu()) { // option vĩ thú
+        } else if (this.template.type == ItemTemplate.TYPE_MON4) {// ThĂº cÆ°á»¡i
+            this.options.add(new ItemOption(65, 0));// kinh nghiá»‡m
+            this.options.add(new ItemOption(66, 1000));// thá»ƒ lá»±c
+        } else if (this.template.isTypeBijuu()) { // option vÄ© thĂº
             if (NinjaUtils.nextInt(90) == 0) {
                 expire = -1;
             } else {
-                long expire = System.currentTimeMillis() + (long) (86400000 * NinjaUtils.nextInt(1, 3)); // hạn ví thũ
+                long expire = System.currentTimeMillis() + (long) (86400000 * NinjaUtils.nextInt(1, 3)); // háº¡n vĂ­ thÅ©
                 this.expire = expire;
             }
-            if (this.template.id >= 994 && this.template.id <= 1011) {// trung cấp
+            if (this.template.id >= 994 && this.template.id <= 1011) {// trung cáº¥p
                 this.options.add(new ItemOption(0, NinjaUtils.nextInt(2000, 3000)));
                 this.options.add(new ItemOption(6, NinjaUtils.nextInt(2000, 3000)));
                 this.options.add(new ItemOption(7, NinjaUtils.nextInt(2000, 3000)));
@@ -223,7 +222,7 @@ public class Item {
                 this.options.add(new ItemOption(5, NinjaUtils.nextInt(50, 150)));
                 this.options.add(new ItemOption(10, NinjaUtils.nextInt(50, 150)));
                 this.options.add(new ItemOption(58, 20));
-            } else if (this.template.id >= 1012 && this.template.id <= 1029) {// cao cấp
+            } else if (this.template.id >= 1012 && this.template.id <= 1029) {// cao cáº¥p
                 this.options.add(new ItemOption(0, NinjaUtils.nextInt(3000, 5000)));
                 this.options.add(new ItemOption(6, NinjaUtils.nextInt(3000, 5000)));
                 this.options.add(new ItemOption(7, NinjaUtils.nextInt(3000, 5000)));
@@ -232,7 +231,7 @@ public class Item {
                 this.options.add(new ItemOption(5, NinjaUtils.nextInt(50, 150)));
                 this.options.add(new ItemOption(10, NinjaUtils.nextInt(50, 150)));
                 this.options.add(new ItemOption(58, 20));
-            } else if (this.template.id >= 1030 && this.template.id <= 1047) {// siêu cấp
+            } else if (this.template.id >= 1030 && this.template.id <= 1047) {// siĂªu cáº¥p
                 this.options.add(new ItemOption(0, NinjaUtils.nextInt(5000, 8000)));
                 this.options.add(new ItemOption(6, NinjaUtils.nextInt(5000, 8000)));
                 this.options.add(new ItemOption(7, NinjaUtils.nextInt(5000, 8000)));
@@ -257,7 +256,7 @@ public class Item {
             } else if (this.template.type == 38) {
                 this.options.add(new ItemOption(15, 152));
             }
-        } else if (this.template.type == ItemTemplate.TYPE_AOCHOANG) {// áo choàng
+        } else if (this.template.type == ItemTemplate.TYPE_AOCHOANG) {// Ă¡o choĂ ng
             this.options.add(new ItemOption(85, 0));
             if (this.id == 797) {
                 this.options.add(new ItemOption(6, 1000));
@@ -274,7 +273,7 @@ public class Item {
                 this.options.add(new ItemOption(121, 5));
             }
 
-        } else if (this.template.isTypeMount()) {// Trang bị thú cưới
+        } else if (this.template.isTypeMount()) {// Trang bá»‹ thĂº cÆ°á»›i
             int rand = NinjaUtils.nextInt(0, 100);
             if (rand <= 30) {
                 this.yen = 5;
@@ -292,8 +291,8 @@ public class Item {
                 this.yen = 0;
             }
 
-        } else if (this.template.type == ItemTemplate.TYPE_BAOTAY) {  // chỉ số ấn tộc
-            if (this.template.id == 870) { // cấp 1
+        } else if (this.template.type == ItemTemplate.TYPE_BAOTAY) {  // chá»‰ sá»‘ áº¥n tá»™c
+            if (this.template.id == 870) { // cáº¥p 1
                 this.options.add(new ItemOption(6, 1000));
                 this.options.add(new ItemOption(20, 50));
                 this.upgrade = 1;
@@ -309,7 +308,7 @@ public class Item {
                 this.options.add(new ItemOption(6, 4000));
                 this.options.add(new ItemOption(20, 200));
                 this.upgrade = 4;
-            } else if (this.template.id == 874) { // cấp 5
+            } else if (this.template.id == 874) { // cáº¥p 5
                 this.options.add(new ItemOption(6, 5000));
                 this.options.add(new ItemOption(20, 250));
                 this.options.add(new ItemOption(121, 10));
@@ -360,7 +359,7 @@ public class Item {
                 this.options.add(new ItemOption(131, 15));
                 this.upgrade = 10;
             }
-        } else if (this.template.type == ItemTemplate.TYPE_MATTHAN) {// mắt danh vọng
+        } else if (this.template.type == ItemTemplate.TYPE_MATTHAN) {// máº¯t danh vá»ng
             if (this.template.id == 685) {
                 this.options.add(new ItemOption(6, 1000));
                 this.options.add(new ItemOption(0, 500));
@@ -416,7 +415,7 @@ public class Item {
                 this.options.add(new ItemOption(113, 5000));
                 this.upgrade = 10;
             }
-            // chỉ số áo
+            // chá»‰ sá»‘ Ă¡o
         } else if (this.template.type == ItemTemplate.TYPE_AO) {
             if (this.template.id == 849) {
                 this.options.add(new ItemOption(6, 3000));
@@ -462,7 +461,7 @@ public class Item {
                 this.options.add(new ItemOption(131, 10));
             }
 
-            // chỉ số mặt nạ
+            // chá»‰ sá»‘ máº·t náº¡
         } else if (this.template.type == ItemTemplate.TYPE_MATNA) {
             if (this.id == 344 || this.id == 346) {
                 this.options.add(new ItemOption(57, 40));
@@ -507,10 +506,10 @@ public class Item {
                 this.options.add(new ItemOption(131, this.upgrade * 3));
                 this.options.add(new ItemOption(100, 50));
             } else if (this.id == ItemName.AKATSUKI_NU || this.id == ItemName.AKATSUKI_NAM) {
-                if (this.sys == 2) { // băng
+                if (this.sys == 2) { // bÄƒng
                     this.options.add(new ItemOption(130, this.upgrade * 3));
                     this.options.add(new ItemOption(100, 50));
-                } else if (this.sys == 1) { // hỏa
+                } else if (this.sys == 1) { // há»a
                     this.options.add(new ItemOption(127, this.upgrade * 3));
                     this.options.add(new ItemOption(100, 50));
                 } else if (this.sys == 3) { // phong
@@ -532,7 +531,7 @@ public class Item {
             } else if (this.id == 570) {
                 long expire = System.currentTimeMillis() + (long) 604800000;
                 this.expire = expire;
-                this.options.add(new ItemOption(98, 20));
+                this.options.add(new ItemOption(20, 20));
             } else if (this.id == 571) {
                 long expire = System.currentTimeMillis() + (long) 604800000;
                 this.expire = expire;
@@ -540,7 +539,7 @@ public class Item {
             } else if (this.id == ItemName.PET_BONG_MA) {
                 this.options.add(new ItemOption(6, 3000));
                 this.options.add(new ItemOption(7, 2000));
-                this.options.add(new ItemOption(98, 15));
+                this.options.add(new ItemOption(20, 15));
             } else if (this.id == ItemName.PET_YEU_TINH) {
                 this.options.add(new ItemOption(6, 3000));
                 this.options.add(new ItemOption(7, 2000));
@@ -551,7 +550,7 @@ public class Item {
                 this.options.add(new ItemOption(0, 3000));
                 this.options.add(new ItemOption(6, 3000));
                 this.options.add(new ItemOption(7, 3000));
-            } else if (this.id == ItemName.PET_UNG_LONG) { // chỉ số pet vv
+            } else if (this.id == ItemName.PET_UNG_LONG) { // chá»‰ sá»‘ pet vv
                 this.options.add(new ItemOption(6, 3000));
                 this.options.add(new ItemOption(7, 3000));
                 this.options.add(new ItemOption(14, 100));
@@ -603,7 +602,7 @@ public class Item {
                 }
             }
         } else if (this.template.type == ItemTemplate.TYPE_BIKIP) {
-            // chỉ số danh hiệu
+            // chá»‰ sá»‘ danh hiá»‡u
 //            if (this.id == ItemName.THUONG_LUU) {
 //                this.options.add(new ItemOption(82, 7000));
 //                this.options.add(new ItemOption(0, 7000));
@@ -747,28 +746,27 @@ public class Item {
             this.options.add(new ItemOption(123, 800000));
             this.upgrade = 1;
         }
-        this.options = OptionStandardizer.mergeAndStandardize(this.options);
     }
-    // hạn item từ sự kiện
+    // háº¡n item tá»« sá»± kiá»‡n
     public void initExpire() {
         // pet
         if (this.id == ItemName.LAN_SU_VU || this.id == ItemName.BACH_HO
                 || this.id == ItemName.SIEU_XE_HALLOWEEN
                 || this.id == ItemName.PHUONG_HOANG_BANG || this.id == ItemName.HOA_KY_LAN
-                || this.id == ItemName.BACH_NGAN_LANG || this.id == ItemName.BACH_SU_VUONG  // thêm pet mới
+                || this.id == ItemName.BACH_NGAN_LANG || this.id == ItemName.BACH_SU_VUONG  // thĂªm pet má»›i
                 || this.id == ItemName.XICH_TU_MA || this.id == ItemName.TA_LINH_MA || this.id == ItemName.PHONG_THUONG_MA
                 || this.id == ItemName.PET_UNG_LONG || this.id == ItemName.PET_BORU
                 || this.id == ItemName.PET_BONG_MA || this.id == ItemName.PET_YEU_TINH) {
             long expire = System.currentTimeMillis() + (long) (86400000L * NinjaUtils.nextInt(3, 10));
             this.expire = expire;
-            // trang bị 2
+            // trang bá»‹ 2
         } else if (this.id == ItemName.GAY_MAT_TRANG || this.id == ItemName.GAY_TRAI_TIM
                 || this.id == ItemName.SHIRAIJI || this.id == ItemName.HAJIRO
                 || this.id == ItemName.AO_KAGE_NAM || this.id == ItemName.AO_KAGE_NU // ct kage
                 || this.id == ItemName.THOI_TRANG_OBITO || this.id == ItemName.THOI_TRANG_SAKURA) {
             long expire = System.currentTimeMillis() + (long) (86400000 * 7);
             this.expire = expire;
-            // mặt nạ
+            // máº·t náº¡
         } else if (this.id == ItemName.MAT_NA_SUPER_BROLY || this.id == ItemName.MAT_NA_ONNA_BUGEISHA
                 || this.id == ItemName.MAT_NA_THO || this.id == ItemName.MAT_NA_THO_NU
                 || this.id == ItemName.MAT_NA_SHIN_AH || this.id == ItemName.MAT_NA_VO_DIEN
@@ -777,7 +775,7 @@ public class Item {
                 || this.id == ItemName.MAT_NA_INU || this.id == ItemName.MAT_NA_HO ||  this.id == ItemName.TON_HANH_GIA) {
             long expire = System.currentTimeMillis() + (long) (86400000 * 7);
             this.expire = expire;
-            // item khác
+            // item khĂ¡c
         } else if (this.id == ItemName.LONG_DEN_TRON || this.id == ItemName.LONG_DEN_CA_CHEP
                 || this.id == ItemName.LONG_DEN_NGOI_SAO || this.id == ItemName.LONG_DEN_MAT_TRANG
                 || this.id == ItemName.HAKAIRO_YOROI || this.id == ItemName.KHAU_TRANG
@@ -785,7 +783,6 @@ public class Item {
             long expire = System.currentTimeMillis() + (long) (86400000 * 7);
             this.expire = expire;
         }
-        this.options = OptionStandardizer.mergeAndStandardize(this.options);
     }
 
 
@@ -876,7 +873,6 @@ public class Item {
             if (this.options.isEmpty()) {
                 initOption();
             }
-            this.options = OptionStandardizer.mergeAndStandardize(this.options);
             if (this.template.isTypeAdorn() || this.template.isTypeClothe() || this.template.isTypeWeapon()) {
                 this.gems = new ArrayList<>();
                 if (parse.containsKey("gems")) {
@@ -958,7 +954,7 @@ public class Item {
     }
 
     public boolean addGem(Item item) {
-        // kiểm tra xem tồn tại ngọc này chưa
+        // kiá»ƒm tra xem tá»“n táº¡i ngá»c nĂ y chÆ°a
         for (Item itm : this.gems) {
             if (itm.id == item.id) {
                 return false;
@@ -1110,7 +1106,6 @@ public class Item {
         if (this.upgrade > 0) {
             nextUpdate2(this.upgrade);
         }
-        this.options = OptionStandardizer.mergeAndStandardize(this.options);
     }
 
     public JSONObject toJSONObject() {
@@ -1245,46 +1240,45 @@ public class Item {
         return null;
     }
 
-    // random chỉ số mặt nạ trang bị 2
+    // random chá»‰ sá»‘ máº·t náº¡ trang bá»‹ 2
     public void randomOptionHalloween() {
-        // fix tạo option mn
+        // fix táº¡o option mn
         if (!this.options.isEmpty()) {
             return;
         }
         int random = NinjaUtils.nextInt(1, 4);
         ArrayList<ItemOption> randomOptions = new ArrayList<>();
-        randomOptions.add(new ItemOption(0, NinjaUtils.nextInt(200, 500))); // tấn công ngoai
-        randomOptions.add(new ItemOption(2, NinjaUtils.nextInt(100, 150))); // kháng
-        randomOptions.add(new ItemOption(3, NinjaUtils.nextInt(100, 150))); // kháng
-        randomOptions.add(new ItemOption(4, NinjaUtils.nextInt(100, 150))); // kháng
-        randomOptions.add(new ItemOption(5, NinjaUtils.nextInt(50, 100))); // né đòn
-        randomOptions.add(new ItemOption(6, NinjaUtils.nextInt(1000, 2000))); // hp tối đa
-        randomOptions.add(new ItemOption(8, NinjaUtils.nextInt(50, 200))); // vật công ngoại
-        randomOptions.add(new ItemOption(57, NinjaUtils.nextInt(80, 120))); // cộng tiềm năng cho tất cả
-        randomOptions.add(new ItemOption(58, NinjaUtils.nextInt(20, 30))); // cộng % tiềm năng
-        randomOptions.add(new ItemOption(0, NinjaUtils.nextInt(1000, 5000))); // tấn công
+        randomOptions.add(new ItemOption(0, NinjaUtils.nextInt(200, 500))); // táº¥n cĂ´ng ngoai
+        randomOptions.add(new ItemOption(2, NinjaUtils.nextInt(100, 150))); // khĂ¡ng
+        randomOptions.add(new ItemOption(3, NinjaUtils.nextInt(100, 150))); // khĂ¡ng
+        randomOptions.add(new ItemOption(4, NinjaUtils.nextInt(100, 150))); // khĂ¡ng
+        randomOptions.add(new ItemOption(5, NinjaUtils.nextInt(50, 100))); // nĂ© Ä‘Ă²n
+        randomOptions.add(new ItemOption(6, NinjaUtils.nextInt(1000, 2000))); // hp tá»‘i Ä‘a
+        randomOptions.add(new ItemOption(8, NinjaUtils.nextInt(50, 200))); // váº­t cĂ´ng ngoáº¡i
+        randomOptions.add(new ItemOption(57, NinjaUtils.nextInt(80, 120))); // cá»™ng tiá»m nÄƒng cho táº¥t cáº£
+        randomOptions.add(new ItemOption(58, NinjaUtils.nextInt(20, 30))); // cá»™ng % tiá»m nÄƒng
+        randomOptions.add(new ItemOption(0, NinjaUtils.nextInt(1000, 5000))); // táº¥n cĂ´ng
 
         for (int i = 0; i < random; i++) {
             int indexRandom = NinjaUtils.nextInt(randomOptions.size());
             this.options.add(randomOptions.get(indexRandom));
             randomOptions.remove(indexRandom);
         }
-            this.options = OptionStandardizer.mergeAndStandardize(this.options);
     }
 
-    // random chỉ số lồng đèn trang bị 2
+    // random chá»‰ sá»‘ lá»“ng Ä‘Ă¨n trang bá»‹ 2
     public void randomOptionLongDen() {
         int random = NinjaUtils.nextInt(1, 4);
-        ArrayList<ItemOption> randomOptions = new ArrayList<>();        randomOptions.add(new ItemOption(2, NinjaUtils.nextInt(100, 150))); // kháng
-        randomOptions.add(new ItemOption(3, NinjaUtils.nextInt(100, 150))); // kháng
-        randomOptions.add(new ItemOption(4, NinjaUtils.nextInt(100, 150))); // kháng
-        randomOptions.add(new ItemOption(5, NinjaUtils.nextInt(50, 100))); // né đòn
-        randomOptions.add(new ItemOption(6, NinjaUtils.nextInt(1000, 2000))); // hp tối đa
-        randomOptions.add(new ItemOption(8, NinjaUtils.nextInt(50, 200))); // vật công ngoại
-        randomOptions.add(new ItemOption(57, NinjaUtils.nextInt(80, 120))); // cộng tiềm năng cho tất cả
-        randomOptions.add(new ItemOption(58, NinjaUtils.nextInt(20, 30))); // cộng % tiềm năng
-        randomOptions.add(new ItemOption(0, NinjaUtils.nextInt(1000, 5000))); // tấn công
-        randomOptions.add(new ItemOption(0, NinjaUtils.nextInt(200, 500))); // tấn công ngoai
+        ArrayList<ItemOption> randomOptions = new ArrayList<>();        randomOptions.add(new ItemOption(2, NinjaUtils.nextInt(100, 150))); // khĂ¡ng
+        randomOptions.add(new ItemOption(3, NinjaUtils.nextInt(100, 150))); // khĂ¡ng
+        randomOptions.add(new ItemOption(4, NinjaUtils.nextInt(100, 150))); // khĂ¡ng
+        randomOptions.add(new ItemOption(5, NinjaUtils.nextInt(50, 100))); // nĂ© Ä‘Ă²n
+        randomOptions.add(new ItemOption(6, NinjaUtils.nextInt(1000, 2000))); // hp tá»‘i Ä‘a
+        randomOptions.add(new ItemOption(8, NinjaUtils.nextInt(50, 200))); // váº­t cĂ´ng ngoáº¡i
+        randomOptions.add(new ItemOption(57, NinjaUtils.nextInt(80, 120))); // cá»™ng tiá»m nÄƒng cho táº¥t cáº£
+        randomOptions.add(new ItemOption(58, NinjaUtils.nextInt(20, 30))); // cá»™ng % tiá»m nÄƒng
+        randomOptions.add(new ItemOption(0, NinjaUtils.nextInt(1000, 5000))); // táº¥n cĂ´ng
+        randomOptions.add(new ItemOption(0, NinjaUtils.nextInt(200, 500))); // táº¥n cĂ´ng ngoai
 
 
         for (int i = 0; i < random; i++) {
@@ -1292,7 +1286,6 @@ public class Item {
             this.options.add(randomOptions.get(indexRandom));
             randomOptions.remove(indexRandom);
         }
-            this.options = OptionStandardizer.mergeAndStandardize(this.options);
     }
 
     public void randomOptionTigerMask() {
@@ -1300,7 +1293,7 @@ public class Item {
         this.options.add(new ItemOption(6, 3000));
         this.options.add(new ItemOption(7, 3000));
         this.options.add(new ItemOption(8, 10));
-        // random thêm tỉ lệ chỉ số
+        // random thĂªm tá»‰ lá»‡ chá»‰ sá»‘
         if (NinjaUtils.nextInt(0, 5) == 0) {
             this.options.add(new ItemOption(136, NinjaUtils.nextInt(0, 80)));
         }
@@ -1310,7 +1303,6 @@ public class Item {
             this.options.add(new ItemOption(131, 10));
         }
 
-        this.options = OptionStandardizer.mergeAndStandardize(this.options);
     }
 
     public void randomOptionTigerMask1() {
@@ -1322,7 +1314,6 @@ public class Item {
         this.options.add(new ItemOption(130, 10));
         this.options.add(new ItemOption(131, 10));
 
-        this.options = OptionStandardizer.mergeAndStandardize(this.options);
     }
 
     public void randomOptionTigerMask2() {  // ct kage
@@ -1334,11 +1325,10 @@ public class Item {
         this.options.add(new ItemOption(130, 10));
         this.options.add(new ItemOption(131, 10));
 
-        this.options = OptionStandardizer.mergeAndStandardize(this.options);
     }
 
 
-    // pet ứng long có hạn random chỉ số
+    // pet á»©ng long cĂ³ háº¡n random chá»‰ sá»‘
     public void randomOptionUngLong() {
         this.options.add(new ItemOption(14, 10));
         if (NinjaUtils.nextInt(0, 3) == 0 || hasExpire()) {
@@ -1351,7 +1341,6 @@ public class Item {
             this.options.add(new ItemOption(119, 200));
             this.options.add(new ItemOption(120, 200));
         }
-        this.options = OptionStandardizer.mergeAndStandardize(this.options);
     }
 
     public void randomOptionMount() {
@@ -1405,7 +1394,7 @@ public class Item {
             for (int i = 0; i < length; i++) {
                 int rd = NinjaUtils.nextInt(opt.size());
                 int[] option = opt.get(rd);
-                //    fix chỉ số pet gấp x lần sói thường khi mở
+                //    fix chá»‰ sá»‘ pet gáº¥p x láº§n sĂ³i thÆ°á»ng khi má»Ÿ
                 if (this.id == ItemName.HUYET_SAC_HUNG_LANG
                         || this.id == ItemName.XICH_TU_MA || this.id == ItemName.TA_LINH_MA || this.id == ItemName.PHONG_THUONG_MA) {
                     this.options.add(new ItemOption(option[0], option[1] * 10));
@@ -1413,7 +1402,7 @@ public class Item {
                     this.options.add(new ItemOption(option[0], option[1] * 12));
                 } else if (this.id == ItemName.BACH_HO || this.id == ItemName.SIEU_XE_HALLOWEEN ) {
                     this.options.add(new ItemOption(option[0], option[1] * 11));
-                } else if ( this.id == ItemName.BACH_NGAN_LANG  || this.id == ItemName.BACH_SU_VUONG  ) { // thêm pet mới
+                } else if ( this.id == ItemName.BACH_NGAN_LANG  || this.id == ItemName.BACH_SU_VUONG  ) { // thĂªm pet má»›i
                     this.options.add(new ItemOption(option[0], option[1] * 11));
 
                 } else {
@@ -1423,49 +1412,49 @@ public class Item {
             }
         }
 
-        // chỉ số phụ của pet
-        // chỗ này là random ra cs phụ cuar Lân
+        // chá»‰ sá»‘ phá»¥ cá»§a pet
+        // chá»— nĂ y lĂ  random ra cs phá»¥ cuar LĂ¢n
         if (this.id == ItemName.LAN_SU_VU) {
             // if (isForever()) {
-            this.options.add(new ItemOption(119, 200));//Mỗi 5 giây phục hồi MP: #
-            this.options.add(new ItemOption(120, 200)); //Mỗi 5 giây phục hồi HP: #
+            this.options.add(new ItemOption(119, 200));//Má»—i 5 giĂ¢y phá»¥c há»“i MP: #
+            this.options.add(new ItemOption(120, 200)); //Má»—i 5 giĂ¢y phá»¥c há»“i HP: #
             // } else {
             //     if ((int) NinjaUtils.nextInt(0, 3) == 0) {
-            //         this.options.add(new ItemOption(119, 200));//Mỗi 5 giây phục hồi MP: #
+            //         this.options.add(new ItemOption(119, 200));//Má»—i 5 giĂ¢y phá»¥c há»“i MP: #
             //     }
             //     if ((int) NinjaUtils.nextInt(0, 3) == 0) {
-            //         this.options.add(new ItemOption(120, 200)); //Mỗi 5 giây phục hồi HP: #
+            //         this.options.add(new ItemOption(120, 200)); //Má»—i 5 giĂ¢y phá»¥c há»“i HP: #
             //     }
             // }
 
         }
-        // chỗ này là random ra cs phụ của hổ
+        // chá»— nĂ y lĂ  random ra cs phá»¥ cá»§a há»•
         if (this.id == ItemName.BACH_HO || this.id == ItemName.SIEU_XE_HALLOWEEN) {
             if (isForever()) {
-                this.options.add(new ItemOption(58, 20));// Cộng thêm tiềm năng: +#%
-                this.options.add(new ItemOption(8, 15)); //Tấn công: +#%
+                this.options.add(new ItemOption(58, 20));// Cá»™ng thĂªm tiá»m nÄƒng: +#%
+                this.options.add(new ItemOption(8, 15)); //Táº¥n cĂ´ng: +#%
             } else {
                 if ((int) NinjaUtils.nextInt(0, 4) == 0) {
-                    this.options.add(new ItemOption(58, 20));// Cộng thêm tiềm năng: +#%
+                    this.options.add(new ItemOption(58, 20));// Cá»™ng thĂªm tiá»m nÄƒng: +#%
                 }
                 if ((int) NinjaUtils.nextInt(0, 5) == 0) {
-                    this.options.add(new ItemOption(8, 15)); //Tấn công: +#%
+                    this.options.add(new ItemOption(8, 15)); //Táº¥n cĂ´ng: +#%
                 }
             }
 
         }
 
 
-        if ( this.id == ItemName.BACH_NGAN_LANG || this.id == ItemName.BACH_SU_VUONG ) {   // thêm pet mới
+        if ( this.id == ItemName.BACH_NGAN_LANG || this.id == ItemName.BACH_SU_VUONG ) {   // thĂªm pet má»›i
             if (isForever()) {
-                this.options.add(new ItemOption(58, 20));// Cộng thêm tiềm năng: +#%
-                this.options.add(new ItemOption(8, 15)); //Tấn công: +#%
+                this.options.add(new ItemOption(58, 20));// Cá»™ng thĂªm tiá»m nÄƒng: +#%
+                this.options.add(new ItemOption(8, 15)); //Táº¥n cĂ´ng: +#%
             } else {
                 if ((int) NinjaUtils.nextInt(0, 4) == 0) {
-                    this.options.add(new ItemOption(58, 20));// Cộng thêm tiềm năng: +#%
+                    this.options.add(new ItemOption(58, 20));// Cá»™ng thĂªm tiá»m nÄƒng: +#%
                 }
                 if ((int) NinjaUtils.nextInt(0, 5) == 0) {
-                    this.options.add(new ItemOption(8, 15)); //Tấn công: +#%
+                    this.options.add(new ItemOption(8, 15)); //Táº¥n cĂ´ng: +#%
                 }
             }
 
@@ -1475,13 +1464,13 @@ public class Item {
             if (isForever()) {
                 int random = NinjaUtils.nextInt(5);
                 if (randomHe == 1) {
-                    this.options.add(new ItemOption(158, (int) NinjaUtils.nextInt(1, 10)));//Kỹ năng Hỏa Kích:
+                    this.options.add(new ItemOption(158, (int) NinjaUtils.nextInt(1, 10)));//Ká»¹ nÄƒng Há»a KĂ­ch:
 
                 } else if (randomHe == 2) {
-                    this.options.add(new ItemOption(160, (int) NinjaUtils.nextInt(1, 10))); //Kỹ năng Cường Thân:
+                    this.options.add(new ItemOption(160, (int) NinjaUtils.nextInt(1, 10))); //Ká»¹ nÄƒng CÆ°á»ng ThĂ¢n:
 
                 } else {
-                    this.options.add(new ItemOption(159, (int) NinjaUtils.nextInt(1, 10))); //Kỹ năng Hộ Thể:
+                    this.options.add(new ItemOption(159, (int) NinjaUtils.nextInt(1, 10))); //Ká»¹ nÄƒng Há»™ Thá»ƒ:
 
                 }
 
@@ -1489,11 +1478,11 @@ public class Item {
             } else {
 
                 if (randomHe == 1 && (int) NinjaUtils.nextInt(0, 3) == 0) {
-                    this.options.add(new ItemOption(158, (int) NinjaUtils.nextInt(1, 10)));//Kỹ năng Hỏa Kích:
+                    this.options.add(new ItemOption(158, (int) NinjaUtils.nextInt(1, 10)));//Ká»¹ nÄƒng Há»a KĂ­ch:
                 } else if (randomHe == 2 && (int) NinjaUtils.nextInt(0, 3) == 0) {
-                    this.options.add(new ItemOption(160, (int) NinjaUtils.nextInt(1, 10))); //Kỹ năng Cường Thân:
+                    this.options.add(new ItemOption(160, (int) NinjaUtils.nextInt(1, 10))); //Ká»¹ nÄƒng CÆ°á»ng ThĂ¢n:
                 } else if ((int) NinjaUtils.nextInt(0, 3) == 0) {
-                    this.options.add(new ItemOption(159, (int) NinjaUtils.nextInt(1, 10))); //Kỹ năng Hộ Thể:
+                    this.options.add(new ItemOption(159, (int) NinjaUtils.nextInt(1, 10))); //Ká»¹ nÄƒng Há»™ Thá»ƒ:
                 }
             }
 
@@ -1502,40 +1491,40 @@ public class Item {
         if (this.id == ItemName.PHUONG_HOANG_BANG) {
             if (isForever()) {
 
-                this.options.add(new ItemOption(134, (int) NinjaUtils.nextInt(1, 10))); //Kỹ năng Mưa Băng
+                this.options.add(new ItemOption(134, (int) NinjaUtils.nextInt(1, 10))); //Ká»¹ nÄƒng MÆ°a BÄƒng
 
-                this.options.add(new ItemOption(135, (int) NinjaUtils.nextInt(1, 10))); //Kỹ năng Vụ Nổ Băng Giá
+                this.options.add(new ItemOption(135, (int) NinjaUtils.nextInt(1, 10))); //Ká»¹ nÄƒng Vá»¥ Ná»• BÄƒng GiĂ¡
 
             } else {
                 if ((int) NinjaUtils.nextInt(0, 5) == 0) {
-                    this.options.add(new ItemOption(134, (int) NinjaUtils.nextInt(1, 10))); //Kỹ năng Mưa Băng
+                    this.options.add(new ItemOption(134, (int) NinjaUtils.nextInt(1, 10))); //Ká»¹ nÄƒng MÆ°a BÄƒng
                 }
                 if ((int) NinjaUtils.nextInt(0, 5) == 0) {
-                    this.options.add(new ItemOption(135, (int) NinjaUtils.nextInt(1, 10))); //Kỹ năng Vụ Nổ Băng Giá
+                    this.options.add(new ItemOption(135, (int) NinjaUtils.nextInt(1, 10))); //Ká»¹ nÄƒng Vá»¥ Ná»• BÄƒng GiĂ¡
                 }
             }
             // skill
 
         }
         if (this.id == ItemName.XICH_TU_MA || this.id == ItemName.PHONG_THUONG_MA || this.id == ItemName.TA_LINH_MA) {
-            // 3 loại kháng của ngựa
+            // 3 loáº¡i khĂ¡ng cá»§a ngá»±a
             if (isForever()) {
 
-                this.options.add(new ItemOption(127, 10)); //Kháng st hệ hoả: #%
+                this.options.add(new ItemOption(127, 10)); //KhĂ¡ng st há»‡ hoáº£: #%
 
-                this.options.add(new ItemOption(130, 10)); //Kháng st hệ băng: #%
+                this.options.add(new ItemOption(130, 10)); //KhĂ¡ng st há»‡ bÄƒng: #%
 
-                this.options.add(new ItemOption(131, 10)); //Kháng st hệ phong: #%
+                this.options.add(new ItemOption(131, 10)); //KhĂ¡ng st há»‡ phong: #%
 
             } else {
                 if ((int) NinjaUtils.nextInt(0, 3) == 0) {
-                    this.options.add(new ItemOption(127, 10)); //Kháng st hệ hoả: #%
+                    this.options.add(new ItemOption(127, 10)); //KhĂ¡ng st há»‡ hoáº£: #%
                 }
                 if ((int) NinjaUtils.nextInt(0, 3) == 0) {
-                    this.options.add(new ItemOption(130, 10)); //Kháng st hệ băng: #%
+                    this.options.add(new ItemOption(130, 10)); //KhĂ¡ng st há»‡ bÄƒng: #%
                 }
                 if ((int) NinjaUtils.nextInt(0, 3) == 0) {
-                    this.options.add(new ItemOption(131, 10)); //Kháng st hệ phong: #%
+                    this.options.add(new ItemOption(131, 10)); //KhĂ¡ng st há»‡ phong: #%
                 }
             }
 
@@ -1543,16 +1532,15 @@ public class Item {
         }
 
 
-        this.options = OptionStandardizer.mergeAndStandardize(this.options);
     }
 
 
-    // random chỉ số trang bị 2
+    // random chá»‰ sá»‘ trang bá»‹ 2
     public void randomOption() {
         if (((this.id >= 814 && this.id <= 818) || this.id == ItemName.KHAU_TRANG) && this.options.isEmpty()) { // Halloween
             randomOptionHalloween();
         } else if (this.id == ItemName.PET_UNG_LONG && this.options.size() == 2) {
-//            randomOptionUngLong(); // fix pet ứng long (nếu bật luyện pet thì tắt cái này)
+//            randomOptionUngLong(); // fix pet á»©ng long (náº¿u báº­t luyá»‡n pet thĂ¬ táº¯t cĂ¡i nĂ y)
         } else if (this.template.isTypeMount() && this.options.size() == 2) {
             randomOptionMount();
         } else if ((this.id == ItemName.NHAT_TU_LAM_PHONG || this.id == ItemName.THIEN_NGUYET_CHI_NU || this.id == ItemName.MAT_NA_HO
@@ -1567,7 +1555,7 @@ public class Item {
         }
     }
 
-    // random trang bị 9x
+    // random trang bá»‹ 9x
     public void randomOptionItem9x(boolean isMaxOption) {
         randomOptionItem9x(isMaxOption ? ItemStatCalculator.TIER_5_PERFECT : ItemStatCalculator.rollTierForCraft());
     }
@@ -1575,7 +1563,7 @@ public class Item {
     public void randomOptionItem9x(byte tier) {
         this.tier = tier;
         this.isLock = false;
-        if (id >= 618 && id <= 627) { // quần áo
+        if (id >= 618 && id <= 627) { // quáº§n Ă¡o
             int[][][] itemOptionIds = {
                     {{47, 2, 6, 7, 11, 17, 27, 28, 29, 35, 50},
                             {47, 3, 6, 7, 12, 17, 27, 28, 29, 33, 48},
@@ -1630,7 +1618,7 @@ public class Item {
                 this.options.add(new ItemOption(option_max[i][0], param));
             }
             this.sys = randomSys;
-        } else if (id >= 628 && id <= 631) { // trang sức
+        } else if (id >= 628 && id <= 631) { // trang sá»©c
             int[][][] itemOptionIds = {
                     {{47, 5, 6, 7, 12, 20, 30, 31, 32, 36, 46},
                             {47, 5, 6, 7, 13, 20, 30, 31, 32, 36, 46},
@@ -1667,23 +1655,23 @@ public class Item {
             }
             this.sys = randomSys;
 
-            // vũ khí 9x
+            // vÅ© khĂ­ 9x
         } else if (id >= 632 && id <= 637) {
             int[][] option_max = new int[8][2];
             option_max[0][0] = 0;
-            option_max[0][1] = 3700; // Tấn công duy nhất (500 + 500 + 1800 + 900)
+            option_max[0][1] = 3700; // Táº¥n cĂ´ng duy nháº¥t (500 + 500 + 1800 + 900)
             option_max[1][0] = 8;
-            option_max[1][1] = 150;  // Vật công duy nhất (%)
+            option_max[1][1] = 150;  // Váº­t cĂ´ng duy nháº¥t (%)
             option_max[2][0] = 10;
-            option_max[2][1] = 60;   // Chính xác
+            option_max[2][1] = 60;   // ChĂ­nh xĂ¡c
             option_max[3][0] = 7;
-            option_max[3][1] = 150;  // MP tối đa
+            option_max[3][1] = 150;  // MP tá»‘i Ä‘a
             option_max[4][0] = 27;
-            option_max[4][1] = 16;   // Chí mạng
+            option_max[4][1] = 16;   // ChĂ­ máº¡ng
             option_max[5][0] = 37;
             option_max[5][1] = 90;
             option_max[6][0] = 39;
-            option_max[6][1] = 140;  // Bỏ qua né tránh
+            option_max[6][1] = 140;  // Bá» qua nĂ© trĂ¡nh
             int sysOption = 54;
             byte s = 3;
             if (id == 632 || id == 633) {
@@ -1702,7 +1690,6 @@ public class Item {
             }
             this.sys = s;
         }
-        this.options = OptionStandardizer.mergeAndStandardize(this.options);
     }
 
     public void randomOptionItem10x(boolean isMaxOption) {
@@ -1712,7 +1699,7 @@ public class Item {
     public void randomOptionItem10x(byte tier) {
         this.tier = tier;
         this.isLock = false;
-        if (id >= 1163 && id <= 1172) { // quần áo
+        if (id >= 1163 && id <= 1172) { // quáº§n Ă¡o
             int[][][] itemOptionIds = {
                     {{47, 2, 6, 7, 11, 17, 27, 28, 29, 35, 50},
                             {47, 3, 6, 7, 12, 17, 27, 28, 29, 33, 48},
@@ -1767,7 +1754,7 @@ public class Item {
                 this.options.add(new ItemOption(option_max[i][0], param));
             }
             this.sys = randomSys;
-        } else if (id >= 1173 && id <= 1176) { // trang sức
+        } else if (id >= 1173 && id <= 1176) { // trang sá»©c
             int[][][] itemOptionIds = {
                     {{47, 5, 6, 7, 12, 20, 30, 31, 32, 36, 46},
                             {47, 5, 6, 7, 13, 20, 30, 31, 32, 36, 46},
@@ -1804,23 +1791,23 @@ public class Item {
             }
             this.sys = randomSys;
 
-            // chỉ số vũ khí 100
+            // chá»‰ sá»‘ vÅ© khĂ­ 100
         } else if (id >= ItemName.VU_KHI_KIEM_100 && id <= ItemName.VU_KHI_QUAT_100) {
             int[][] option_max = new int[8][2];
             option_max[0][0] = 0;
-            option_max[0][1] = 4200; // Tấn công duy nhất (600 + 600 + 2000 + 1000)
+            option_max[0][1] = 4200; // Táº¥n cĂ´ng duy nháº¥t (600 + 600 + 2000 + 1000)
             option_max[1][0] = 8;
-            option_max[1][1] = 170;  // Vật công duy nhất (%)
+            option_max[1][1] = 170;  // Váº­t cĂ´ng duy nháº¥t (%)
             option_max[2][0] = 10;
-            option_max[2][1] = 70;   // Chính xác
+            option_max[2][1] = 70;   // ChĂ­nh xĂ¡c
             option_max[3][0] = 7;
-            option_max[3][1] = 170;  // MP tối đa
+            option_max[3][1] = 170;  // MP tá»‘i Ä‘a
             option_max[4][0] = 27;
-            option_max[4][1] = 18;   // Chí mạng
+            option_max[4][1] = 18;   // ChĂ­ máº¡ng
             option_max[5][0] = 37;
             option_max[5][1] = 100;
             option_max[6][0] = 39;
-            option_max[6][1] = 150;  // Bỏ qua né tránh
+            option_max[6][1] = 150;  // Bá» qua nĂ© trĂ¡nh
             int sysOption = 56;
             byte s = 3;
             if (id == ItemName.VU_KHI_KIEM_100 || id == ItemName.VU_KHI_TIEU_100) {
@@ -1839,7 +1826,6 @@ public class Item {
             }
             this.sys = s;
         }
-        this.options = OptionStandardizer.mergeAndStandardize(this.options);
     }
 
     public boolean isSaveHistory() {

@@ -7,7 +7,6 @@ package com.nsoz2.store;
 
 import com.nsoz2.item.ItemManager;
 import com.nsoz2.item.ItemTemplate;
-import com.nsoz2.model.stat.OptionStandardizer;
 import com.nsoz2.option.ItemOption;
 import lombok.Builder;
 import lombok.Getter;
@@ -45,7 +44,7 @@ public class ItemStore {
         this.gold = gold;
         this.isLock = isLock;
         this.expire = expire;
-        this.maxOptions = OptionStandardizer.mergeAndStandardize(options);
+        this.maxOptions = options;
         if (this.maxOptions != null) {
             setMinOptions();
         }
@@ -53,7 +52,7 @@ public class ItemStore {
     }
 
     public void setMaxOptions(List<ItemOption> options) {
-        this.maxOptions = OptionStandardizer.mergeAndStandardize(options);
+        this.maxOptions = options;
         if (this.maxOptions != null) {
             setMinOptions();
         }
@@ -62,7 +61,7 @@ public class ItemStore {
     public void setMinOptions() {
         this.minOptions = new ArrayList<>();
         for (ItemOption o : maxOptions) {
-            int optionID = OptionStandardizer.getCanonicalId(o.optionTemplate.id);
+            int optionID = o.optionTemplate.id;
             int optionParam = o.param;
             int newParam;
             // Nhóm 1: Sát thương tấn công cố định (Tấn công 0)

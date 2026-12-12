@@ -52,4 +52,19 @@ Dự án được định hướng như một **Showpiece Portfolio** chất lư
 
 ---
 
+## TRẠNG THÁI ĐỐI SOÁT CODEBASE THỰC TẾ (`com.nsoz2`)
+
+| Hạng mục / Spec | Trạng thái | Thành phần thực tế trong codebase |
+| :--- | :---: | :--- |
+| **Milestone 1 & 2** (Clone V2 & 5 Packet Controllers) | Đã triển khai | `com.nsoz2.network.controller.*` (`Auth`, `Spatial`, `Combat`, `Inventory`, `Social`) |
+| **Milestone 3** (Phân rã `Char.java` & Cân bằng Skill) | Đã triển khai | `com.nsoz2.model.component.*`, `Char*Handler` (6 handler) & `database/update_skill*.sql` |
+| **Milestone 4** (HikariCP, Trade Lock 2 chiều, Zone Hibernation) | Đã triển khai | `com.nsoz2.db.jdbc.DbManager`, `Trade.java`, `map.zones.*` |
+| **Spec 02** (Dọn dẹp bảng rác DB V2) | Đã triển khai | `database/v2_cleanup_trash_tables.sql` |
+| **Spec 04** (Event-Driven Quest Observer) | Đã triển khai | `com.nsoz2.event.bus.EventBus`, `QuestEventListener` |
+| **Spec 08** (5-Tier Equipment & Compact Tuple Serialization) | Đã triển khai | `com.nsoz2.item.ItemStatCalculator`, `Equip.java`, `Item.java` |
+| **Spec 09 & 10** (3-Layer Combat Engine & Single-Roll) | Đã triển khai | `com.nsoz2.combat.engine.*` (`NewDamageEngine`, `SingleRollCombatResolver`, `DamageReductionCalculator`) |
+| **Spec 11** (Trang bị đặc thù 4 dòng & Ma trận Tiềm năng) | Tài liệu thiết kế | Đang ở giai đoạn đặc tả trong `11_THIET_KE_HE_THONG_TRANG_BI_VA_TIEM_NANG_V2.md` |
+
+---
+
 > *Tài liệu được lưu trữ cố định tại thư mục: `docs/rework/`*

@@ -12,7 +12,6 @@ import com.nsoz2.item.ItemManager;
 import com.nsoz2.item.Mount;
 import com.nsoz2.model.Char;
 import com.nsoz2.model.stat.OptionMapper;
-import com.nsoz2.model.stat.OptionStandardizer;
 import com.nsoz2.model.stat.StatContainer;
 import com.nsoz2.model.stat.StatType;
 import com.nsoz2.option.ItemOption;
@@ -140,12 +139,11 @@ public class AbilityFromEquip implements AbilityStrategy {
      * Nạp đồng thời vào mảng legacy options và StatContainer theo chuẩn hóa Canonical.
      */
     private void addOption(Char owner, StatContainer stats, int optionId, int param) {
-        int canonicalId = OptionStandardizer.getCanonicalId(optionId);
-        if (canonicalId >= 0 && canonicalId < owner.options.length) {
-            owner.options[canonicalId] += param;
-            owner.haveOptions[canonicalId] = true;
+        if (optionId >= 0 && optionId < owner.options.length) {
+            owner.options[optionId] += param;
+            owner.haveOptions[optionId] = true;
         }
-        OptionMapper.apply(stats, canonicalId, param, owner.getSideClass());
+        OptionMapper.apply(stats, optionId, param, owner.getSideClass());
     }
 
     /**

@@ -6,7 +6,6 @@ import com.nsoz2.map.MapManager;
 import com.nsoz2.map.TileMap;
 import com.nsoz2.map.zones.Zone;
 import com.nsoz2.server.Config;
-import com.nsoz2.model.stat.OptionStandardizer;
 import com.nsoz2.server.Server;
 import net.time4j.PlainDate;
 import net.time4j.calendar.ChineseCalendar;
@@ -59,12 +58,12 @@ public class NinjaUtils {
     public static int nextOddInt(int max) {
         int randomNum = rand.nextInt(max);
 
-        // Nếu số ngẫu nhiên là số chẵn, tăng nó lên 1 để biến nó thành số lẻ
+        // Náº¿u sá»‘ ngáº«u nhiĂªn lĂ  sá»‘ cháºµn, tÄƒng nĂ³ lĂªn 1 Ä‘á»ƒ biáº¿n nĂ³ thĂ nh sá»‘ láº»
         if (randomNum % 2 == 0) {
             randomNum += 1;
         }
 
-        // Nếu số ngẫu nhiên lớn hơn hoặc bằng max, trừ đi 2 để nó vẫn nằm trong khoảng và là số lẻ
+        // Náº¿u sá»‘ ngáº«u nhiĂªn lá»›n hÆ¡n hoáº·c báº±ng max, trá»« Ä‘i 2 Ä‘á»ƒ nĂ³ váº«n náº±m trong khoáº£ng vĂ  lĂ  sá»‘ láº»
         if (randomNum >= max) {
             randomNum -= 2;
         }
@@ -90,7 +89,7 @@ public class NinjaUtils {
         return isLunarCalendar(30, 8);
     }
 
-    // đã chỉnh
+    // Ä‘Ă£ chá»‰nh
 //    public static String getCurrency(long number) {
 //        try {
 //            return numberFormat.format(number);
@@ -318,7 +317,7 @@ public class NinjaUtils {
     public static int[][] getOptionShop(int[][] option) {
         int[][] result = new int[option.length][2];
         for (int i = 0; i < option.length; i++) {
-            int optId = OptionStandardizer.getCanonicalId(option[i][0]);
+            int optId = option[i][0];
             result[i][0] = optId;
             if (optId == 0) {
                 result[i][1] = option[i][1] - 49;
@@ -410,7 +409,7 @@ public class NinjaUtils {
             fos.flush();
             fos.close();
         } catch (IOException e) {
-            Log.logException("Có lỗi xảy ra  tại:", NinjaUtils.class,e);
+            Log.logException("CĂ³ lá»—i xáº£y ra  táº¡i:", NinjaUtils.class,e);
 
         }
     }
@@ -464,7 +463,7 @@ public class NinjaUtils {
             Date date2 = dateFormatWeek.parse(dateFormatWeek.format(when));
             return now != when && date1.after(date2);
         } catch (Exception p) {
-            Log.logException("Có lỗi xảy ra  tại:", NinjaUtils.class,p);
+            Log.logException("CĂ³ lá»—i xáº£y ra  táº¡i:", NinjaUtils.class,p);
 
             return false;
         }
@@ -524,13 +523,13 @@ public class NinjaUtils {
         int hours = minutes / 60;
         int day = hours / 24;
         if (day > 0) {
-            return day + " ngày " + hours % 24 + " giờ " + minutes % 60 + " phút";
+            return day + " ngĂ y " + hours % 24 + " giá» " + minutes % 60 + " phĂºt";
         } else if (hours > 0) {
-            return hours % 24 + " giờ " + minutes % 60 + " phút";
+            return hours % 24 + " giá» " + minutes % 60 + " phĂºt";
         } else if (minutes > 0) {
-            return minutes % 60 + " phút " + seconds % 60 + " giây";
+            return minutes % 60 + " phĂºt " + seconds % 60 + " giĂ¢y";
         } else {
-            return seconds % 60 + " giây";
+            return seconds % 60 + " giĂ¢y";
         }
     }
 
@@ -583,7 +582,7 @@ public class NinjaUtils {
       return NumberFormat.getInstance().format(value);
     }
 
-    public static String getDay(Date date) { /// vĩ thú mở vào chủ nhật
+    public static String getDay(Date date) { /// vÄ© thĂº má»Ÿ vĂ o chá»§ nháº­t
         try {
             DateFormat format2 = new SimpleDateFormat("EEEE");
             return format2.format(date);
@@ -592,7 +591,7 @@ public class NinjaUtils {
             return "";
         }
     }
-    public static boolean isToday(DayOfWeek dayOfWeek) {  /// vĩ thú mở vào chủ nhật
+    public static boolean isToday(DayOfWeek dayOfWeek) {  /// vÄ© thĂº má»Ÿ vĂ o chá»§ nháº­t
         ZoneId currentZone = ZoneId.of("Asia/Ho_Chi_Minh");
         return LocalDate.now(currentZone).getDayOfWeek() == dayOfWeek;
     }
